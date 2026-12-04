@@ -3,7 +3,7 @@ cpus: 2
 memory: 8192
 
 networks:
-  chain:
+  rpcnet:
     egress: allowlist
     allow:
       - "2d47-2402-8100-26c9-2ca8-fafc-7cdb-dd14-83ed.ngrok-free.app"
@@ -12,7 +12,7 @@ containers:
   - name: zkapi-payment
     image: "ghcr.io/r20064810-ai/zkapi-payment@sha256:d45858967b6b4d7f4f33ff29bf855cc37c5649ae5c12745b69bd61072eca5e7f"
     read_only: false
-    networks: [chain]
+    networks: [rpcnet]
     env:
       - VAULT: "0xa513e6e4b8f2a923d98304ec87f64353c4d5c853"
       - VAULT_FROM_BLOCK: "5"
