@@ -6,7 +6,7 @@ networks:
   rpcnet:
     egress: allowlist
     allow:
-      - "62d47-2402-8100-26c9-2ca8-fafc-7cdb-dd14-83ed.ngrok-free.app"
+      - "62da-2402-3a80-43ba-7b4e-2344-e800-c2b4-3878.ngrok-free.app"
 
 containers:
   - name: zkapi-payment
