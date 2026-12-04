@@ -3,32 +3,30 @@ cpus: 2
 memory: 8192
 
 networks:
-  rpcnet:
+  hoodi-rpc:
     egress: allowlist
     allow:
-      - "nonprovincially-felspathic-keturah.ngrok-free.dev"
+      - ethereum-hoodi-rpc.publicnode.com
+      - ethereum-hoodi-beacon-api.publicnode.com
 
 containers:
   - name: zkapi-payment
-    image: "ghcr.io/r20064810-ai/zkapi-payment@sha256:d45858967b6b4d7f4f33ff29bf855cc37c5649ae5c12745b69bd61072eca5e7f"
+    image: "ghcr.io/r20064810-ai/zkapi-payment@sha256:3a6d67a12790a7a191d045032430138f8f39fe919abdc0bfcc4b4fffba310848"
     read_only: false
-    networks: [rpcnet]
+    networks: [hoodi-rpc]
     env:
-      - VAULT: "0xdecdebfbee2e48448ff0efdfe8ef19fed12b5f56"
-      - VAULT_FROM_BLOCK: "66070083"
-      - DB_PATH: "/tmp/zkapi.sqlite"
+      - DB_PATH: "/tmp/zkapi-hoodi.sqlite"
       - INFERENCE_AUDIENCE: "zkapi-gateway-test"
       - INFERENCE_CALL_MICRO_USD: "10000"
     secrets:
-      - RPC_URL
       - STATE_KEY_SECRET
       - CLEAR_KEY_SECRET
       - OPERATOR_KEY_SECRET
+      - FAUCET_KEY_SECRET
       - GATEWAY_KEY_SECRET
       - INFERENCE_SIGNING_PEM
       - INFERENCE_GATEWAY_SECRET
 
 shim:
   upstream-port: 8788
-  paths:
-    - /v2/*
+  paths: ["/v2/*"]
