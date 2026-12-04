@@ -6,7 +6,7 @@ networks:
   rpcnet:
     egress: allowlist
     allow:
-      - "62da-2402-3a80-43ba-7b4e-2344-e800-c2b4-3878.ngrok-free.app"
+      - "nonprovincially-felspathic-keturah.ngrok-free.dev"
 
 containers:
   - name: zkapi-payment
@@ -14,8 +14,8 @@ containers:
     read_only: false
     networks: [rpcnet]
     env:
-      - VAULT: "0xa513e6e4b8f2a923d98304ec87f64353c4d5c853"
-      - VAULT_FROM_BLOCK: "5"
+      - VAULT: "0x610178da211fef7d417bc0e6fed39f05609ad788"
+      - VAULT_FROM_BLOCK: "10"
       - DB_PATH: "/tmp/zkapi.sqlite"
       - INFERENCE_AUDIENCE: "zkapi-gateway-test"
       - INFERENCE_CALL_MICRO_USD: "10000"
