@@ -11,7 +11,7 @@ networks:
 
 containers:
   - name: zkapi-payment
-    image: "ghcr.io/r20064810-ai/zkapi-payment@sha256:845050cfd080919763e684c10cd2dee5059dacfc774d790981eec561928bbdba"
+    image: "ghcr.io/r20064810-ai/zkapi-payment@sha256:60f51e0a72b40654ffc669093b89c0f8f328f9c30f94240ee25cc3dcf5330af2"
     read_only: false
     networks: [hoodi-rpc]
     env:
